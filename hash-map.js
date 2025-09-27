@@ -93,17 +93,3 @@ class HashMap {
         this.buckets[hashKey] = newBucket;
     }
 }
-
-let p = new HashMap();
-console.log(p.hash('heh'));
-console.log(p.hash('bob'));
-console.log(p.hash('g'));
-
-p.buckets = [[], [['bob', 69]], [], [['heh', 666], ['g', 9000]]];
-
-console.log(p.entries());
-
-console.log(p.buckets[1]);
-console.log("-------")
-console.log(p.keys());
-console.log(p.length());
