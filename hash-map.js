@@ -93,3 +93,5 @@ class HashMap {
         this.buckets[hashKey] = newBucket;
     }
 }
+
+module.exports = HashMap;
