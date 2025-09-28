@@ -19,7 +19,6 @@ test('table is empty after last element is removed', () => {
   hmap.set('bar', 11);
   hmap.remove('bar');
   hmap.remove('foo');
-
   expect(hmap.length()).toBe(0);
 });
 
@@ -46,4 +45,31 @@ test('inserted values exist', () => {
   expect(hmap.get('foo')).toBe(12);
   expect(hmap.get('bar')).toBe(11);
   expect(hmap.get('baz')).toBe(13);
+  expect(hmap.length()).toBe(3);
+});
+
+test('proper growth, insert 40 elements', () => {
+  let hmap = new HashMap();
+
+  for (let i = 0; i < 40; i++) {
+      hmap.set('f' + i, i);
+  }
+
+  expect(hmap.length()).toBe(40);
+  expect(hmap.total).toBe(40);
+});
+
+test('proper growth, insert 40 elements with duplicates', () => {
+  let hmap = new HashMap();
+
+  for (let i = 0; i < 40; i++) {
+      hmap.set('f' + i, i);
+  }
+
+  for (let i = 0; i < 40; i++) {
+      hmap.set('f' + i, i);
+  }
+
+  expect(hmap.length()).toBe(40);
+  expect(hmap.total).toBe(40);
 });

@@ -1,7 +1,8 @@
 class HashMap {
     constructor() {
-        this.load_factor = 0.5;
-        this.capacity = 4;
+        this.loadFactor = 0.75;
+        this.capacity = 8;
+        this.total = 0;
         this.buckets = Array.apply(null, Array(this.capacity)).map(() => []);
     }
 
@@ -29,7 +30,6 @@ class HashMap {
 
     set(key, value) {
         let hashKey = this.hash(key);
-
         if (this.has(key)) {
             for (let i = 0; i < this.buckets[hashKey].length; i++) {
                 if (this.buckets[hashKey][i][0] === key) {
@@ -37,7 +37,29 @@ class HashMap {
                 }
             }
         } else {
-            this.buckets[hashKey].push([key, value]);
+            this.#insert(key, value, hashKey);
+        }
+
+        if (this.total > this.capacity * this.loadFactor) {
+            this.capacity *= 2;
+            let entries = this.entries();
+            this.#bulkInsert(entries);
+        }
+    }
+
+    #insert(key, value, hashKey) {
+        this.buckets[hashKey].push([key, value]);
+        this.total += 1;
+    }
+
+    #bulkInsert(inputs) {
+        this.buckets = Array.apply(null, Array(this.capacity)).map(() => []);
+
+        for (let i = 0; i < inputs.length; i++) {
+            let nkey = inputs[i][0];
+            let nval = inputs[i][1];
+            let hashKey = this.hash(nkey);
+            this.buckets[hashKey].push([nkey, nval]);
         }
     }
 
@@ -69,6 +91,7 @@ class HashMap {
 
     clear() {
         this.buckets = Array.apply(null, Array(this.capacity)).map(() => []);
+        this.total = 0;
     }
 
     length() {
